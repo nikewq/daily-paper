@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-21",
+    "title": "Extending Rademacher Complexity-Based Generalization Theory to Domain Generalization",
+    "arxiv_id": "2611.25650",
+    "score": 9.0
+  },
+  {
     "date": "2026-11-10",
     "title": "Domain Generalization for Style-Debiased Object Detection via Label-Consistent Training across Multiple Styles",
     "arxiv_id": "2611.10262",

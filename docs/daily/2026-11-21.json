@@ -1,0 +1,26 @@
+{
+  "title": "Extending Rademacher Complexity-Based Generalization Theory to Domain Generalization",
+  "authors": [
+    "Xi Wang",
+    "Liang Bai",
+    "Xian Yang",
+    "Richard Yi Da Xu"
+  ],
+  "arxiv_id": "2611.25650",
+  "pdf_url": "https://arxiv.org/pdf/2611.25650",
+  "date": "2026-11-21",
+  "categories": [
+    "cs.LG",
+    "cs.CV"
+  ],
+  "one_line_contribution": "扩展 Rademacher complexity-based generalization theory 到 domain generalization：将 domain space 形式化为 Wasserstein space，并基于 CD(K,∞) curvature 推导 geometry-dependent DG error bound。",
+  "problem": "现有 DG 理论将 domain space 视为 geometry-free，缺少对 distribution-level 与 sample-level generalization 的正式区分，难以解释跨域泛化的内在困难。",
+  "method": "作者将 domain space 建模为 representation space 上的 Wasserstein space，定义 distribution-level Rademacher complexity 与 representation space invariance。结合 Wasserstein geometry 的 CD(K,∞) curvature 理论与 McDiarmid concentration inequality，得到包含 curvature-dependent confidence term 的 DG error upper bound。最后用实验验证 curvature 对 DG 的影响。",
+  "key_results": "文中未出现具体 dataset、metric 或 value 的数值，因此 key_results 无法列出 concrete numbers；仅说明实验验证了 curvature 对 domain generalization 的影响。",
+  "why_relevant": "该文核心是 domain generalization 与 ood generalization 的理论界，并用 representation space invariance 讨论跨域泛化，直接匹配 domain generalization、ood generalization、out-of-distribution generalization 与 invariant learning 关键词。",
+  "limitations": "文中未明确列出 limitations；推断其限制是理论依赖 Wasserstein space 的 CD(K,∞) curvature 假设与抽象 representation space 设定，且实验验证未给出具体 dataset、metric 或 value 数值。",
+  "related_anchor": "最接近将 Rademacher complexity 推广到 domain generalization 的 domain-space/meta-distribution 理论；区别在于本文把 domain space 建模为 Wasserstein space 并引入 CD(K,∞) curvature 项。",
+  "reading_time_min": 30,
+  "score": 9.0,
+  "score_reason": "It directly develops a Wasserstein-geometry-based error bound for domain generalization, closely matching the domain/OOD generalization theory interest."
+}
