@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-11-30",
+    "title": "Unsupervised learning of physical concepts via causal representation learning",
+    "arxiv_id": "2611.36683",
+    "score": 10.0
+  },
+  {
     "date": "2026-11-21",
     "title": "Extending Rademacher Complexity-Based Generalization Theory to Domain Generalization",
     "arxiv_id": "2611.25650",
