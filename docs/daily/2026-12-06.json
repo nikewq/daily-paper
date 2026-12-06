@@ -1,0 +1,23 @@
+{
+  "title": "Synthetic Corruptions Understate Class-Wise Conformal Failures under Real Shift",
+  "authors": [
+    "Nagasai Vegur",
+    "Mohit Mahendra Bhasme"
+  ],
+  "arxiv_id": "2612.05740",
+  "pdf_url": "https://arxiv.org/pdf/2612.05740",
+  "date": "2026-12-06",
+  "categories": [
+    "arXiv"
+  ],
+  "one_line_contribution": "论文表明 synthetic corruptions 会低估 real shift 下 class-wise conformal prediction 在 segmentation 中的失败，并展示用 other real domains 加少量 labelled target images 可修复。",
+  "problem": "Class-wise conformal prediction 为 segmentation 的每个类别承诺 coverage，但该承诺假设 test images 类似 calibration images；论文检验 synthetic corruptions（noise、blur、simulated fog）能否预测 adverse weather、night、new countries 等 real shift，并追问失败原因与修复所需标签量。",
+  "method": "在 14 个 Cityscapes-trained segmentation models（从 CNN 到 mask-classification transformers with foundation backbones）上，于七种 real shifts 和 synthetic corruption 下比较 clean calibration 后的 class-wise coverage，并分析 class confusion 与 scene content 的关系。修复方案是 calibrating on other real domains 加约 20 张 labelled target images，并用 one-sided bound 与 impossibility result 解释剩余 shortfall；同时在 aerial land-cover images 上验证。",
+  "key_results": "在 14 个 Cityscapes-trained segmentation models、七种 real shifts 与 synthetic corruption 上，real shift 使部分 class-wise coverage 崩塌而 average coverage 仍可接受；在相同 per-image error rate 下，real shift 比 synthetic corruption 多损失 4–11 points 的 class-wise coverage。用其他 real domains 加约 20 张 labelled target images 修复后，在 oracle set size 下 per-pixel class-wise coverage 距 90% target 约 3 points；以 image 为单位时差 1.2 points。aerial land-cover images（five continents）上 failure 与 repair 也复现。",
+  "why_relevant": "匹配 conformal prediction（weight 1）、out-of-distribution generalization / ood generalization（weight 2）与 domain generalization（weight 1.5）；其 real vs synthetic shift 的结论也直接关系到对 spurious correlation（weight 1.5）式 shortcut 评估的警惕。不是 survey。",
+  "limitations": "修复依赖其他 real domains 和约 20 张 labelled target images，且剩余 shortfall 在 night 最大、以 image 为单位仍差 1.2 points；论文的 impossibility result 表明高效规则在此标签预算下必须依赖关于其他 domains 的假设。",
+  "related_anchor": "最接近 class-wise (Mondrian) conformal prediction 在 segmentation 中的鲁棒性评估；与仅用 synthetic corruption benchmark 的工作不同，它把 real shift 作为检验对象并给出少量 target labels 的修复。",
+  "reading_time_min": 10,
+  "score": 9.0,
+  "score_reason": "The paper directly studies class-wise conformal prediction failures under real distribution shift and proposes a calibration repair, strongly matching conformal prediction and OOD shift."
+}
