@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-27",
+    "title": "Polarized Prior Guided Diffusion Model for Underwater Image Restoration",
+    "arxiv_id": "2612.40681",
+    "score": 9.0
+  },
+  {
     "date": "2026-12-06",
     "title": "Synthetic Corruptions Understate Class-Wise Conformal Failures under Real Shift",
     "arxiv_id": "2612.05740",

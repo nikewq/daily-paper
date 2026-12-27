@@ -1,23 +1,27 @@
 {
-  "title": "Synthetic Corruptions Understate Class-Wise Conformal Failures under Real Shift",
+  "title": "Polarized Prior Guided Diffusion Model for Underwater Image Restoration",
   "authors": [
-    "Nagasai Vegur",
-    "Mohit Mahendra Bhasme"
+    "Jiqing Zhang",
+    "Yudong Li",
+    "巨光耀",
+    "Baocai Yin",
+    "Xianping Fu",
+    "Huibing Wang"
   ],
-  "arxiv_id": "2612.05740",
-  "pdf_url": "https://arxiv.org/pdf/2612.05740",
-  "date": "2026-12-06",
+  "arxiv_id": "2612.40681",
+  "pdf_url": "https://arxiv.org/pdf/2612.40681",
+  "date": "2026-12-27",
   "categories": [
     "arXiv"
   ],
-  "one_line_contribution": "论文表明 synthetic corruptions 会低估 real shift 下 class-wise conformal prediction 在 segmentation 中的失败，并展示用 other real domains 加少量 labelled target images 可修复。",
-  "problem": "Class-wise conformal prediction 为 segmentation 的每个类别承诺 coverage，但该承诺假设 test images 类似 calibration images；论文检验 synthetic corruptions（noise、blur、simulated fog）能否预测 adverse weather、night、new countries 等 real shift，并追问失败原因与修复所需标签量。",
-  "method": "在 14 个 Cityscapes-trained segmentation models（从 CNN 到 mask-classification transformers with foundation backbones）上，于七种 real shifts 和 synthetic corruption 下比较 clean calibration 后的 class-wise coverage，并分析 class confusion 与 scene content 的关系。修复方案是 calibrating on other real domains 加约 20 张 labelled target images，并用 one-sided bound 与 impossibility result 解释剩余 shortfall；同时在 aerial land-cover images 上验证。",
-  "key_results": "在 14 个 Cityscapes-trained segmentation models、七种 real shifts 与 synthetic corruption 上，real shift 使部分 class-wise coverage 崩塌而 average coverage 仍可接受；在相同 per-image error rate 下，real shift 比 synthetic corruption 多损失 4–11 points 的 class-wise coverage。用其他 real domains 加约 20 张 labelled target images 修复后，在 oracle set size 下 per-pixel class-wise coverage 距 90% target 约 3 points；以 image 为单位时差 1.2 points。aerial land-cover images（five continents）上 failure 与 repair 也复现。",
-  "why_relevant": "匹配 conformal prediction（weight 1）、out-of-distribution generalization / ood generalization（weight 2）与 domain generalization（weight 1.5）；其 real vs synthetic shift 的结论也直接关系到对 spurious correlation（weight 1.5）式 shortcut 评估的警惕。不是 survey。",
-  "limitations": "修复依赖其他 real domains 和约 20 张 labelled target images，且剩余 shortfall 在 night 最大、以 image 为单位仍差 1.2 points；论文的 impossibility result 表明高效规则在此标签预算下必须依赖关于其他 domains 的假设。",
-  "related_anchor": "最接近 class-wise (Mondrian) conformal prediction 在 segmentation 中的鲁棒性评估；与仅用 synthetic corruption benchmark 的工作不同，它把 real shift 作为检验对象并给出少量 target labels 的修复。",
-  "reading_time_min": 10,
+  "one_line_contribution": "构建首个像素对齐的 RGB-Polarization 水下 paired dataset，并提出 PGDiff，以 linear polarization 作为物理先验提升水下图像恢复。",
+  "problem": "水下吸收与散射导致 color distortion、对比度下降和细节衰减，使 RGB-based UIE 在复杂水下条件下的泛化受限。现有 polarization-based UIE 因缺乏高质量 paired data 而依赖强 prior assumptions，难以推广到复杂场景。",
+  "method": "构建 RGBP-UIE，包含四个 polarization angles 的 RGB intensity images 及 pixel-aligned AoLP/DoLP maps，覆盖实验室与户外场景。提出 PGDiff，通过 Mutual Enhancement Module（MEM）以 self- and cross-domain attention 融合 RGB 与 polarization 特征。设计 Polarization-Guided Diffusion Module（PGDM），将 polarization 信息注入 reverse diffusion process 以增强 generative fidelity 和结构恢复。",
+  "key_results": "文中仅称 PGDiff 在 qualitative 和 quantitative 上超越 SOTA UIE，未报告具体 metric、dataset 和 value 形式的定量数值。可复制的数量信息是 RGBP-UIE 含四个 polarization angles 的 RGB intensity images，且方法含两个关键模块。因没有具体 metric 数值，key_results 不能填写定量结果。",
+  "why_relevant": "直接匹配关键词 image restoration（weight 2），并因强调复杂水下场景泛化而涉及 out-of-distribution generalization/ood generalization（weight 2）与 domain generalization（weight 1.5）。不是 survey，但与 all-in-one image restoration 的直接关联较弱。",
+  "limitations": "论文未明确列出 limitations；可推断其依赖像素对齐 RGB-Polarization paired data，跨域或无 polarization 输入时的外推能力仍需验证。",
+  "related_anchor": "最接近 polarization-based UIE 与 diffusion-based image restoration 的结合线；不同在于提供首个像素对齐 RGB-P 水下 paired dataset，并用 MEM 与 PGDM 将 polarization 先验显式注入 reverse diffusion，而非依赖强物理 prior assumptions。",
+  "reading_time_min": 20,
   "score": 9.0,
-  "score_reason": "The paper directly studies class-wise conformal prediction failures under real distribution shift and proposes a calibration repair, strongly matching conformal prediction and OOD shift."
+  "score_reason": "Directly addresses image restoration with a concrete diffusion-based underwater enhancement method and paired dataset."
 }

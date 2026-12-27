@@ -1,0 +1,27 @@
+{
+  "title": "Polarized Prior Guided Diffusion Model for Underwater Image Restoration",
+  "authors": [
+    "Jiqing Zhang",
+    "Yudong Li",
+    "巨光耀",
+    "Baocai Yin",
+    "Xianping Fu",
+    "Huibing Wang"
+  ],
+  "arxiv_id": "2612.40681",
+  "pdf_url": "https://arxiv.org/pdf/2612.40681",
+  "date": "2026-12-27",
+  "categories": [
+    "arXiv"
+  ],
+  "one_line_contribution": "构建首个像素对齐的 RGB-Polarization 水下 paired dataset，并提出 PGDiff，以 linear polarization 作为物理先验提升水下图像恢复。",
+  "problem": "水下吸收与散射导致 color distortion、对比度下降和细节衰减，使 RGB-based UIE 在复杂水下条件下的泛化受限。现有 polarization-based UIE 因缺乏高质量 paired data 而依赖强 prior assumptions，难以推广到复杂场景。",
+  "method": "构建 RGBP-UIE，包含四个 polarization angles 的 RGB intensity images 及 pixel-aligned AoLP/DoLP maps，覆盖实验室与户外场景。提出 PGDiff，通过 Mutual Enhancement Module（MEM）以 self- and cross-domain attention 融合 RGB 与 polarization 特征。设计 Polarization-Guided Diffusion Module（PGDM），将 polarization 信息注入 reverse diffusion process 以增强 generative fidelity 和结构恢复。",
+  "key_results": "文中仅称 PGDiff 在 qualitative 和 quantitative 上超越 SOTA UIE，未报告具体 metric、dataset 和 value 形式的定量数值。可复制的数量信息是 RGBP-UIE 含四个 polarization angles 的 RGB intensity images，且方法含两个关键模块。因没有具体 metric 数值，key_results 不能填写定量结果。",
+  "why_relevant": "直接匹配关键词 image restoration（weight 2），并因强调复杂水下场景泛化而涉及 out-of-distribution generalization/ood generalization（weight 2）与 domain generalization（weight 1.5）。不是 survey，但与 all-in-one image restoration 的直接关联较弱。",
+  "limitations": "论文未明确列出 limitations；可推断其依赖像素对齐 RGB-Polarization paired data，跨域或无 polarization 输入时的外推能力仍需验证。",
+  "related_anchor": "最接近 polarization-based UIE 与 diffusion-based image restoration 的结合线；不同在于提供首个像素对齐 RGB-P 水下 paired dataset，并用 MEM 与 PGDM 将 polarization 先验显式注入 reverse diffusion，而非依赖强物理 prior assumptions。",
+  "reading_time_min": 20,
+  "score": 9.0,
+  "score_reason": "Directly addresses image restoration with a concrete diffusion-based underwater enhancement method and paired dataset."
+}
