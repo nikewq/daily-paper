@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-29",
+    "title": "FA-TPGDiff: Fine-Grained and Adaptive Triple-Prior Guided Diffusion for Image Restoration",
+    "arxiv_id": "2612.44740",
+    "score": 9.0
+  },
+  {
     "date": "2026-12-27",
     "title": "Polarized Prior Guided Diffusion Model for Underwater Image Restoration",
     "arxiv_id": "2612.40681",
