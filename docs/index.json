@@ -1,5 +1,11 @@
 [
   {
+    "date": "2027-01-01",
+    "title": "Tight out-of-distribution assessment and certification of learning-based methods",
+    "arxiv_id": "2612.50624",
+    "score": 9.0
+  },
+  {
     "date": "2026-12-29",
     "title": "FA-TPGDiff: Fine-Grained and Adaptive Triple-Prior Guided Diffusion for Image Restoration",
     "arxiv_id": "2612.44740",

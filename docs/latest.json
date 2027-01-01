@@ -1,27 +1,28 @@
 {
-  "title": "FA-TPGDiff: Fine-Grained and Adaptive Triple-Prior Guided Diffusion for Image Restoration",
+  "title": "Tight out-of-distribution assessment and certification of learning-based methods",
   "authors": [
-    "Yanjie Tu",
-    "Qingsen Yan",
-    "Wei Tang",
-    "Axi Niu",
-    "Haokui Zhang",
-    "Jiantao Zhou"
+    "Han Xu",
+    "Nicolas Lanzetti",
+    "Dario Paccagnan"
   ],
-  "arxiv_id": "2612.44740",
-  "pdf_url": "https://arxiv.org/pdf/2612.44740",
-  "date": "2026-12-29",
+  "arxiv_id": "2612.50624",
+  "pdf_url": "https://arxiv.org/pdf/2612.50624",
+  "date": "2027-01-01",
   "categories": [
-    "cs.CV"
+    "cs.LG",
+    "cs.SY",
+    "eess.SY",
+    "math.OC",
+    "math.PR"
   ],
-  "one_line_contribution": "提出 FA-TPGDiff，一个面向 all-in-one image restoration 的 fine-grained 与 adaptive triple-prior guided diffusion 框架，联合 FPL 与 APM 动态调节退化、语义和结构先验。",
-  "problem": "现有 all-in-one image restoration 难以同时表征退化效应并保持 clean 与 degraded 图像之间的语义和结构一致性，且扩散恢复状态演化使先验引导需要动态调整。",
-  "method": "提出 FA-TPGDiff，用 FPL 通过多频带统计监督学习退化先验，并通过全局与局部语义蒸馏及多尺度邻域关系对齐学习语义和结构先验。APM 在 denoising network 不同层级以 local affine modulation、adaptive semantic fusion 和 directional neighborhood aggregation 动态调节三类先验。该方法是 TPGDiff 的扩展。",
-  "key_results": "摘录未提供任何实验数值，因而没有可引用的 dataset、metric 或 value；仅报告在 single-degradation、multi-degradation、composite-degradation 与 cross-domain image restoration 上的有效性。",
-  "why_relevant": "直接匹配 image restoration 和 all-in-one image restoration 两个关键词；其 cross-domain、medical、remote sensing 与 zero-shot underwater 实验也与 domain generalization、out-of-distribution generalization 有较弱相关性。",
-  "limitations": "摘录未陈述局限性；据方法推断，diffusion 加 triple-prior 与 adaptive modulation 可能带来较高训练或推理开销（inferred）。",
-  "related_anchor": "最接近 TPGDiff 会议模型；FA-TPGDiff 将退化分类替换为多频带统计监督，把语义蒸馏扩展到局部特征及其成对相似度，并将分层先验引导改为面向演化状态的自适应调制。",
-  "reading_time_min": 7,
+  "one_line_contribution": "本文在 optimal transport ambiguity sets 上推导同时覆盖所有 shift magnitudes 的有限样本最坏情况性能上下界，并将 out-of-distribution assessment 与 certification 统一为同一 quantity。",
+  "problem": "现有 distribution shift 下的模型性能评估要么依赖经验性评估、受具体 shift 限制，要么证书仅适用于不现实的 shift 且过于保守。",
+  "method": "作者针对包含 standard Wasserstein ambiguity sets 并能刻画 rotations、occlusions 等 semantic shifts 的 optimal transport ambiguity sets，推导有限样本 upper and lower bounds。这些界仅需 training distribution 样本，并在有和无 held-out data 两种设定下同时对所有 shift magnitudes 成立；作者还刻画了 scenario approach、conformal prediction 与 Pick-to-Learn 的 out-of-distribution performance。",
+  "key_results": "文中未给出具体数字、dataset 或 metric 数值，因此 key_results 无法列出具体数值。理论结果表明这些 bounds 是 asymptotically tight；在跨模型和任务的实验中，包括 neural networks、conformal prediction 和 scenario approach，bounds 紧密包住真实 worst-case performance，并在现有 certificates 可用时显著改进它们。",
+  "why_relevant": "直接匹配 out-of-distribution generalization（权重 2）和 conformal prediction（权重 1），并处理 distribution shift 下的性能认证；未涉及 causal representation learning、image restoration 或 recommendation distribution shift。",
+  "limitations": "文中未明确陈述 limitations；最明显的推断限制是结果依赖 optimal transport ambiguity sets 的设定及其相应假设，且抽象未展示真实大规模部署验证（inferred）。",
+  "related_anchor": "最接近 conformal prediction 与 Wasserstein ambiguity set 下的 robust out-of-distribution certification 工作，区别在于本文给出同时覆盖所有 shift magnitudes、且有/无 held-out data 的有限样本上下界，并将评估与认证统一。",
+  "reading_time_min": 12,
   "score": 9.0,
-  "score_reason": "Directly addresses all-in-one image restoration with a concrete diffusion-prior framework."
+  "score_reason": "Directly addresses out-of-distribution assessment and conformal prediction with tight finite-sample certification bounds under distribution shift."
 }
